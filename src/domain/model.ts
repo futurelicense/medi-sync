@@ -1,0 +1,15 @@
+export {
+  evaluateHoldout,
+  explainScenario,
+  FEATURE_NAMES,
+  HOLDOUT_SIZE,
+  isProfile,
+  PROFILE_NAMES,
+  PROFILES,
+  scoreProfile,
+  screenCandidate,
+  TRAIN_SIZE,
+  weights,
+  type ProfileName,
+  type RouteDecision,
+} from '../../shared/routing.ts'
