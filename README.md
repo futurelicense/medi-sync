@@ -1,12 +1,37 @@
 # MEDI-SYNC
 
-Discharge-to-primary-care workspace. An authorized hospital event moves through identity review, medication reconciliation, receiver confirmation, and follow-up. Every write stays with a person. Records in this browser are synthetic.
+Person-centered residential care coordination demo, based on the client’s HHS-IF presentation. The main workspace follows Alex, a synthetic 28-year-old group home resident, through daily observations, review assignment, acknowledgement, and documented follow-up.
 
-Hugging Face is the default explanation model. It rewrites a route the browser has already computed from a fixed synthetic profile. It does not verify a patient, approve a medication change, or send a write.
+## Frontend scope and persistence
 
-## Public pages
+The resident workspace is frontend-only. Observations, support preferences, concerns, demo sharing selections, and a local change history persist under `medi-sync-residential-v1` in localStorage. No data is transmitted to care organizations. Role selection simulates different interfaces; it is not authentication or a security boundary. Sharing checkboxes illustrate preferences only.
 
-The default entry is the product landing page. `#/login` offers role-based demo access, and `#/workspace` opens the existing workspace after selecting a role. Use **Exit demo** to return to the login page. This is a synthetic demo entry flow, not account authentication; no credentials are collected. Refreshing the workspace returns to demo login while saved synthetic workspace data stays in this browser.
+The landing page introduces connected residential support. `#/login` selects a demo role; `#/workspace` opens the resident workspace. Refreshing returns to demo entry while saved records remain. Family representatives have a read-only demo view. Demo operators can open the original discharge workflow under **Exchange administration**; its existing browser records remain separate.
+
+Main pages: Dashboard, Resident profile, Daily observations, Care timeline, Care plans, Care coordination, Care network, Emergency summary, Reports, and Sharing and audit. The emergency summary supports printing. Clinical doses, readings, allergies, and contacts absent from the deck remain unspecified. No AI clinical assessment or live provider connection is implemented.
+
+### Residential workflow
+
+Direct support professionals record an observation and assign a concern to a responsible person or team. Residential managers, care coordinators, clinical reviewers, and demo operators can acknowledge the concern with a next-action note, then close it with completion evidence. Both notes remain visible. A source observation can have one active concern at a time; a new review can be assigned after closure. Family representative views remain read-only. Support preferences and demo sharing selections are editable by demo operators, residential managers, and care coordinators.
+
+Dashboard counts, the timeline, reports, and emergency summary derive from the same saved records. Open tabs receive localStorage changes; stale saves are rejected and failed saves preserve draft input. The original discharge example remains separate and is not synchronized with Alex’s records.
+
+### Role-specific navigation
+
+| Role | Available pages |
+| --- | --- |
+| Demo operator | All pages, including exchange administration |
+| Direct support professional | Dashboard, resident profile, daily observations, care plans, care coordination, emergency summary |
+| Residential manager | All resident-care pages, reports, sharing and audit; no exchange administration |
+| Care coordinator | Dashboard, resident profile, care timeline, care plans, care coordination, care network, emergency summary, sharing and audit |
+| Clinical reviewer | Dashboard, resident profile, daily observations, care timeline, care plans, care coordination, emergency summary |
+| Family representative | Dashboard, resident profile, care plans, care coordination, care network; read-only |
+
+Menus, page selection, and shortcuts use the same access policy. Switching roles returns to the dashboard. Family dashboards omit raw observation lists and observation-entry shortcuts. Coordinators can assign concerns from the coordination page without an observation-entry page. All restrictions remain frontend simulation over browser-local data.
+
+### Verification
+
+`npm test` covers workflow transitions, roles, input validation, and saved-record recovery. `npm run build` checks TypeScript and production output. `review/workflow.mjs` exercises the full UI in Chromium against a running dev server (default `http://127.0.0.1:4178`). Run with Playwright available: `node review/workflow.mjs [playwright-module-path] [chromium-executable-path]`. `REVIEW_URL` can select a different local preview. Browser checks use an isolated context and synthetic records.
 
 ## Run
 
