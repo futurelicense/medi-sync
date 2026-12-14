@@ -20,7 +20,7 @@ export function AuditView() {
         />
       </Card>
       <div className="actions">
-        <button className="btn alt" type="button" onClick={() => downloadJson('MEDI-SYNC_Synthetic_Audit.json', { synthetic: true, activity: workspace.audit })}>
+        <button className="btn alt" type="button" onClick={() => downloadJson('Afya-Sync_Synthetic_Audit.json', { synthetic: true, activity: workspace.audit })}>
           Export synthetic audit log
         </button>
         {ui.role === 'Demo operator' && !confirming && (

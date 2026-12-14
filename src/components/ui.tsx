@@ -68,7 +68,7 @@ export function Track({ value }: { value: number }) {
 export function PageTitle({ title, subtitle }: { title: string; subtitle: string }) {
   const heading = useRef<HTMLHeadingElement>(null)
   useEffect(() => {
-    heading.current?.focus()
+    heading.current?.focus({ preventScroll: true })
   }, [title])
   return (
     <div className="page-title">
@@ -83,7 +83,7 @@ export function PageTitle({ title, subtitle }: { title: string; subtitle: string
 export function Hero({ kicker, title, children }: { kicker: string; title: string; children: ReactNode }) {
   const heading = useRef<HTMLHeadingElement>(null)
   useEffect(() => {
-    heading.current?.focus()
+    heading.current?.focus({ preventScroll: true })
   }, [title])
   return (
     <div className="hero">

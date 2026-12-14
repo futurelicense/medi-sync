@@ -16,7 +16,7 @@ try {
   await page.goto(base)
   await page.getByRole('link', { name: 'How it works', exact: true }).click()
   await page.getByRole('heading', { name: 'Information moves. Responsibility stays clear.' }).waitFor()
-  await page.getByRole('link', { name: 'Explore the demo', exact: true }).click()
+  await page.getByRole('link', { name: 'Explore the workspace', exact: true }).click()
   await page.getByLabel('Your demo role').selectOption('Direct support professional')
   await page.getByRole('button', { name: 'Enter demo workspace' }).click()
   await nav('Daily observations')
@@ -87,7 +87,7 @@ try {
   assert.equal(await page.getByRole('button', { name: 'Assign review', exact: true }).count(), 0)
   assert.equal(await page.getByRole('button', { name: 'View care timeline', exact: true }).count(), 0)
   await page.reload()
-  await page.getByRole('heading', { name: 'Welcome to Medi Sync' }).waitFor()
+  await page.getByRole('heading', { name: 'Welcome to Afya-Sync' }).waitFor()
   await page.getByRole('button', { name: 'Enter demo workspace' }).click()
   await nav('Care coordination'); await text('Completion evidence'); await text('Acknowledgement')
   assert.equal((await saved()).concerns[0].history.length, 2)
@@ -118,7 +118,7 @@ try {
   await page.getByRole('button', { name: 'Open exchange tools' }).click()
   await page.getByRole('button', { name: 'Exit demo', exact: true }).click()
   await page.getByRole('heading', { name: 'Exchange administration', exact: true }).waitFor()
-  assert.equal(await page.title(), 'MEDI-SYNC · Exchange administration')
+  assert.equal(await page.title(), 'Afya-Sync · Exchange administration')
   // Verify each role's initial login, exact navigation, accessible screens, and cross-page links.
   const rolePages = {
     'Demo operator': ['Dashboard', 'Resident profile', 'Daily observations', 'Care timeline', 'Care plans', 'Care coordination', 'Care network', 'Emergency summary', 'Reports', 'Sharing and audit', 'Exchange administration'],

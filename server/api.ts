@@ -5,7 +5,7 @@ import { parseApproximate, parseCapability, parseClinicalTable, parseLabel, pars
 export const DEFAULT_MODEL = 'Qwen/Qwen2.5-7B-Instruct'
 
 const SYSTEM_PROMPT = [
-  'You explain a precomputed synthetic routing decision for MEDI-SYNC, a discharge handoff demo.',
+  'You explain a precomputed synthetic routing decision for Afya-Sync, a discharge handoff demo.',
   'You cannot verify a patient, approve a medication change, or authorize a write to a record.',
   'Use only the facts in the user message. Do not invent identifiers, patients, doses, or clinical advice.',
   'Write two or three plain sentences, under 90 words.',

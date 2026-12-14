@@ -1,4 +1,4 @@
-# MEDI-SYNC
+# Afya-Sync
 
 Person-centered residential care coordination demo, based on the client’s HHS-IF presentation. The main workspace follows Alex, a synthetic 28-year-old group home resident, through daily observations, review assignment, acknowledgement, and documented follow-up.
 
@@ -32,6 +32,14 @@ Menus, page selection, and shortcuts use the same access policy. Switching roles
 ### Verification
 
 `npm test` covers workflow transitions, roles, input validation, and saved-record recovery. `npm run build` checks TypeScript and production output. `review/workflow.mjs` exercises the full UI in Chromium against a running dev server (default `http://127.0.0.1:4178`). Run with Playwright available: `node review/workflow.mjs [playwright-module-path] [chromium-executable-path]`. `REVIEW_URL` can select a different local preview. Browser checks use an isolated context and synthetic records.
+
+## Run Simulation
+
+Use **Run Simulation** on the landing page, or enter as Demo operator or Residential manager and use the workspace control. A ten-stage scripted care episode advances every 3.2 seconds at 1× speed (also 2× and 4×). It loads resident context and scenario sharing preferences, records an observation, assigns a concern, simulates network acknowledgements, records clinical acknowledgement, reviews support preferences, prepares emergency continuity, records follow-up, closes the concern, and updates monitoring.
+
+**Follow stages** opens each stage’s page when permitted for the viewing role. Pause/resume, view-current-stage, run-again, and exit controls are available. Role restrictions remain in effect; automatic actors are labeled independently of the selected viewing role. Manual record edits and legacy exchange actions are unavailable during playback.
+
+Simulation data is cloned from the normal workspace and saved separately under `afya-sync-simulation-v1`. Normal resident and legacy exchange storage keys retain their original identifiers for compatibility with existing browser data. Exiting restores the normal workspace. Reloaded playback resumes only after an explicit resume action. External systems, medication changes, and emergency calls are not executed. Scenario sharing covers all eight simulated participants without changing normal sharing preferences.
 
 ## Run
 

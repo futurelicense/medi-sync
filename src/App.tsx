@@ -46,7 +46,7 @@ export function App({ onExit }: { onExit: () => void }) {
   const warn = /blocked|paused|cannot|required|conflict|unavailable|already|Unknown|Enter |Only the/i.test(ui.notice)
 
   useEffect(() => {
-    document.title = `MEDI-SYNC · ${ui.page}`
+    document.title = `Afya-Sync · ${ui.page}`
   }, [ui.page])
 
   return (
@@ -58,7 +58,7 @@ export function App({ onExit }: { onExit: () => void }) {
         <div className="brand">
           <Mark />
           <span>
-            MEDI-SYNC
+            Afya-Sync
             <span className="brand-caption">Discharge handoff</span>
           </span>
         </div>

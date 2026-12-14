@@ -55,7 +55,7 @@ describe('reference parsers', () => {
   })
 })
 
-describe('MEDI-SYNC API', () => {
+describe('Afya-Sync API', () => {
   it('reports Hugging Face as the explanation model without exposing a token', async () => {
     const health = await handleApi('GET', '/api/health', new URLSearchParams(), undefined, { HF_TOKEN: 'hf_secret' })
     expect(health.status).toBe(200)
